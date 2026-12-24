@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Dead Signal: FPV Bioskop Tua</title>
-<meta name="description" content="Terbangkan drone FPV di bioskop tua terbengkalai. Gelap gulita, hanya ada senter dan kamera inframerah.">
+<title>Dead Signal: Abandoned Cinema FPV</title>
+<meta name="description" content="Fly an FPV drone through an abandoned cinema. Pitch dark, with only a flashlight and an infrared camera.">
 <link rel="canonical" href="https://bagasptrn.github.io/dead-signal/">
-<meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:url" content="https://bagasptrn.github.io/dead-signal/">
-<meta property="og:title" content="Dead Signal: jelajah gedung terbengkalai dengan drone FPV"><meta property="og:description" content="Terbangkan drone FPV di bioskop tua terbengkalai. Gelap gulita, hanya ada senter dan kamera inframerah.">
+<meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="id_ID"><meta property="og:url" content="https://bagasptrn.github.io/dead-signal/">
+<meta property="og:title" content="Dead Signal: explore abandoned buildings by FPV drone"><meta property="og:description" content="Fly an FPV drone through an abandoned cinema. Pitch dark, with only a flashlight and an infrared camera.">
 <meta property="og:image" content="https://bagasptrn.github.io/dead-signal/cover.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0b0b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dead Signal">
-<meta name="claude:search" content="Game eksplorasi drone FPV 3D di bioskop tua terbengkalai. Pemain menerbangkan tinywhoop dalam gelap gulita dengan senter berwarna atau kamera inframerah hitam putih, lewat lensa fisheye, menembus jendela, tembok jebol, balkon, ruang proyektor, dan belakang layar. Kontrol dua stik di HP, keyboard, atau gamepad. Mirip simulator FPV dan video urbex malam.">
+<meta name="claude:search" content="3D FPV drone exploration game set in an abandoned Indonesian cinema. The player flies a tinywhoop through pitch darkness with a colour flashlight or a black-and-white infrared camera, seen through a fisheye lens. Two-stick touch, keyboard or gamepad controls, crashes that knock the drone down, English and Indonesian interface. Similar to FPV simulators and night urbex videos.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=Limelight&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0b0b0b;--ink:#f1f1f1;--dim:#b4b4b4;--acc:#ff3b30;--os:"B612 Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -38,6 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #jdl h1{font:700 clamp(40px,12vw,76px)/1 var(--os);letter-spacing:-.05em;margin:0 0 10px}
 #jdl p{margin:0 0 16px;max-width:42ch}#jdl .kb{max-width:58ch;font-size:13px;color:#e4e4e4;margin:14px 0 0}
 #go{pointer-events:auto;background:#fff;color:#0b0b0b;font-weight:700;font-size:16px;min-height:50px;padding:0 30px;border-radius:4px}#go:hover{background:var(--acc);color:#fff}
+#aw{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.lg{display:flex;pointer-events:auto;background:#000a;border-radius:4px;padding:3px}.lg button{min-height:44px;padding:0 13px;font-size:14px;border-radius:3px;color:#cfcfcf}.lg button[aria-pressed=true]{background:#3a3a3a;color:#fff}
 #muat{position:absolute;inset:0;background:#0b0b0b;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(22px,7vw,64px);gap:12px}
 #muat h2{font:700 clamp(40px,12vw,76px)/1 var(--os);letter-spacing:-.05em;margin:0}#muat div{height:3px;background:#333;max-width:420px}#bar{display:block;height:100%;width:0;background:#fff;transition:width .3s}#st{margin:0;color:#d0d0d0;font-size:14px;max-width:46ch}
 @media(pointer:coarse){.kb{display:none}}
@@ -48,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #sak button[aria-pressed=true]{background:#fff;color:#0b0b0b;border-color:#fff}#ir[aria-pressed=true]{background:var(--acc)!important;border-color:var(--acc)!important;color:#fff!important}
 #fs{position:absolute;left:max(10px,var(--sl));top:calc(10px + var(--st));width:46px;height:46px;display:none;place-items:center}.siap #fs{display:grid}#fs svg{width:22px;filter:drop-shadow(0 0 2px #000)}#fs .b,.full #fs .a{display:none}.full #fs .b{display:inline}
 </style>
-<main id="feed"><canvas id="v" tabindex="0" aria-label="Tampilan kamera drone"></canvas>
+<main id="feed"><canvas id="v" tabindex="0" data-a="viewA" aria-label="Drone camera view"></canvas>
 <div id="osd" class="os">
 <svg viewBox="0 0 12 15" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 5a5 5 0 0 1 8-1M10 10a5 5 0 0 1-8 1"/></svg><span id="o1">99</span>
 <span></span><span id="o0">ANGLE</span>
@@ -58,14 +59,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 <svg viewBox="0 0 12 15" fill="none" stroke="#fff" stroke-width="1.2"><circle cx="6" cy="8" r="4.6"/><path d="M6 5.4V8l1.8 1"/></svg><span id="o5">00:00</span></div>
 <svg id="cr" class="os" viewBox="0 0 26 26" stroke="#fff" fill="none"><path d="M3 13h6M17 13h6M13 10v6M10 13h6"/></svg>
 <div id="ruang" class="os" aria-live="polite"></div>
-<button id="fs" aria-label="Layar penuh" aria-pressed="false"><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2"><path class="a" d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/><path class="b" d="M8 3v5H3M19 8h-5V3M14 19v-5h5M3 14h5v5"/></svg></button>
-<button id="mn" aria-label="Menu"><svg viewBox="0 0 22 22" stroke="#fff" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
-<div id="sak"><button id="fl" data-k="F" aria-pressed="true" aria-label="Senter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 9h10l-2.5 4v8h-5v-8zM7 9V6h10v3M12 1v2M5 2l1.2 1.4M19 2l-1.2 1.4M12 15v2"/></svg>Senter</button>
-<button id="ir" data-k="I" aria-pressed="false" aria-label="Inframerah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>IR</button></div>
-<div id="jatuh" class="os" hidden role="status"><b>DRONE JATUH</b><span>menyala lagi dalam <span id="jd">6</span> detik</span><i><u id="jb"></u></i></div>
-<section id="jdl"><h1 aria-label="Dead Signal"><span class="jd" aria-hidden="true"><i>Dead Signal</i><i>Dead Signal</i><i>Dead Signal</i></span></h1><p>Bioskop Sinar Malam tutup puluhan tahun lalu. Masukkan drone lewat gerbang, jendela, atau tembok jebol, lalu jelajahi isinya.</p><button id="go">Terbang</button>
-<p class="kb">W A S D untuk maju dan geser, panah untuk putar dan naik turun, T dan G untuk arah kamera. F senter, I inframerah, M peta, P jeda. Awas, tabrakan keras membuat drone jatuh.</p></section>
-<div id="muat"><h2 aria-label="Dead Signal"><span class="jd" aria-hidden="true"><i>Dead Signal</i><i>Dead Signal</i><i>Dead Signal</i></span></h2><div><i id="bar"></i></div><p id="st">Memuat</p></div></main>
+<button id="fs" data-a="fsA" aria-label="Full screen" aria-pressed="false"><svg viewBox="0 0 22 22" fill="none" stroke="#fff" stroke-width="2"><path class="a" d="M3 8V3h5M14 3h5v5M19 14v5h-5M8 19H3v-5"/><path class="b" d="M8 3v5H3M19 8h-5V3M14 19v-5h5M3 14h5v5"/></svg></button>
+<button id="mn" data-a="menuA" aria-label="Menu"><svg viewBox="0 0 22 22" stroke="#fff" stroke-width="2"><path d="M3 6h16M3 11h16M3 16h16"/></svg></button>
+<div id="sak"><button id="fl" data-k="F" aria-pressed="true" data-a="lightA" aria-label="Flashlight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 9h10l-2.5 4v8h-5v-8zM7 9V6h10v3M12 1v2M5 2l1.2 1.4M19 2l-1.2 1.4M12 15v2"/></svg><span data-t="light">Light</span></button>
+<button id="ir" data-k="I" aria-pressed="false" data-a="irA" aria-label="Infrared"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></svg>IR</button></div>
+<div id="jatuh" class="os" hidden role="status"><b data-t="crash">DRONE DOWN</b><span><span data-t="rest1">back online in </span><span id="jd">6</span><span data-t="rest2"> s</span></span><i><u id="jb"></u></i></div>
+<section id="jdl"><h1 aria-label="Dead Signal"><span class="jd" aria-hidden="true"><i>Dead Signal</i><i>Dead Signal</i><i>Dead Signal</i></span></h1><p data-t="intro">Sinar Malam Cinema closed decades ago. Slip your drone in through the gate, a window or a broken wall, and explore what is left.</p><div id="aw"><button id="go" data-t="fly">Fly</button><div class="lg" role="group" data-a="lang" aria-label="Language"><button data-l="0" lang="en" aria-pressed="true">English</button><button data-l="1" lang="id" aria-pressed="false">Indonesia</button></div></div>
+<p class="kb" data-t="kb">W A S D to move and strafe, arrow keys to turn and climb or descend, T and G to aim the camera. F flashlight, I infrared, M map, P pause. Careful: a hard crash knocks the drone down.</p></section>
+<div id="muat"><h2 aria-label="Dead Signal"><span class="jd" aria-hidden="true"><i>Dead Signal</i><i>Dead Signal</i><i>Dead Signal</i></span></h2><div><i id="bar"></i></div><p id="st">Loading</p></div></main>
 <style>
 #tx{display:none;flex:none;position:relative}
 .pad{position:relative;touch-action:none;display:grid;place-items:center;border-radius:50%}
@@ -82,7 +83,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 @media(pointer:coarse) and (orientation:landscape){#tx{display:block;position:absolute;inset:0;pointer-events:none}#tx>div{position:absolute;bottom:max(14px,var(--sb));pointer-events:auto}#tx>div:nth-child(1){left:max(18px,env(safe-area-inset-left))}#tx>div:nth-child(3){right:max(18px,env(safe-area-inset-right))}#tx>div:nth-child(2){right:max(14px,var(--sr));top:calc(70px + var(--st));bottom:auto}.pad{width:min(38vh,150px);aspect-ratio:1;opacity:.62}#wh{height:min(26vh,110px);opacity:.75}.lb{display:none}body:not(.main) #tx{display:none}#sak{grid-auto-flow:column;right:calc(max(18px,env(safe-area-inset-right)) + min(38vh,150px) + 16px);bottom:16px}#osd{left:max(24px,calc(min(38vh,150px) + 40px));bottom:16px;font-size:13px;line-height:1.25}}
 @media(pointer:coarse) and (orientation:portrait){.full{--pd:min(40vw,26dvh,180px)}.full #tx{position:absolute;inset:auto 0 0;background:none;border:0;pointer-events:none}.full:not(.main) #tx{display:none}.full .pad{width:var(--pd);opacity:.62;pointer-events:auto}.full #wh{pointer-events:auto;opacity:.75}.full .lb{display:none}.full #osd{bottom:calc(var(--pd) + 44px)}.full #sak{bottom:calc(var(--pd) + 40px)}}
 </style>
-<section id="tx" aria-label="Remote"><div><div class="pad" id="pL"><i></i></div><p class="lb">Naik turun, putar</p></div><div><div id="wh"><div id="tl"></div></div><p class="lb">Kamera</p></div><div><div class="pad" id="pR"><i></i></div><p class="lb">Miring: maju, geser</p></div></section>
+<section id="tx" data-a="remA" aria-label="Remote"><div><div class="pad" id="pL"><i></i></div><p class="lb" data-t="padL">Up, down, turn</p></div><div><div id="wh"><div id="tl"></div></div><p class="lb" data-t="camW">Camera</p></div><div><div class="pad" id="pR"><i></i></div><p class="lb" data-t="padR">Tilt: move, strafe</p></div></section>
 <style>
 #menu{background:#141414;color:var(--ink);border:0;border-radius:8px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;overflow-y:auto;touch-action:pan-y;box-shadow:0 20px 60px #000}#menu::backdrop{background:#000a}
 #menu h2{font:700 26px/1.1 var(--os);margin:0 0 4px}#temu{margin:0 0 10px;color:var(--dim);font-size:14px}#denah{width:100%;height:210px;display:block}
@@ -91,21 +92,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 #menu.peta{width:min(620px,calc(100vw - 24px))}#menu.peta dl,#menu.peta .kunci{display:none}#menu.peta #denah{height:min(62dvh,520px);margin-bottom:14px}
 #menu footer{display:flex;gap:8px;position:sticky;bottom:-20px;background:#141414;padding:10px 0 20px;margin-bottom:-20px}#menu footer button{flex:1;min-height:48px;border-radius:4px;background:#2c2c2c}#lanjut{background:#fff!important;color:#0b0b0b;font-weight:700}
 </style>
-<dialog id="menu"><h2 id="jm">Jeda</h2><p id="temu"></p><canvas id="denah"></canvas>
-<dl><dt>Kecepatan</dt><dd id="s1"><button>Pelan</button><button>Normal</button><button>Cepat</button></dd><dt>Fisheye</dt><dd id="s2"><button>Ringan</button><button>Lebar</button><button>Ekstrem</button></dd><dt>Grafis</dt><dd id="s3"><button>Auto</button><button>Hemat</button><button>Tinggi</button></dd><dt>Suara</dt><dd id="s4"><button>Mati</button><button>Nyala</button></dd></dl>
-<div class="kunci"><p><kbd>W A S D</kbd> maju, geser</p><p><kbd>← →</kbd> putar</p><p><kbd>↑ ↓</kbd> naik, turun</p><p><kbd>T G</kbd> kamera, <kbd>C</kbd> lurus</p><p><kbd>F</kbd> senter</p><p><kbd>I</kbd> inframerah</p><p><kbd>M</kbd> peta</p><p><kbd>P</kbd> jeda</p><p><kbd>L</kbd> layar penuh</p></div>
-<footer><button id="ulang">Kembali ke van</button><button id="lanjut" autofocus>Lanjut</button></footer></dialog>
+<dialog id="menu"><h2 id="jm">Paused</h2><p id="temu"></p><canvas id="denah"></canvas>
+<dl><dt data-t="speed">Speed</dt><dd id="s1"><button data-t="slow">Slow</button><button data-t="normal">Normal</button><button data-t="fast">Fast</button></dd><dt>Fisheye</dt><dd id="s2"><button data-t="mild">Mild</button><button data-t="wide">Wide</button><button data-t="extreme">Extreme</button></dd><dt data-t="gfx">Graphics</dt><dd id="s3"><button data-t="auto">Auto</button><button data-t="low">Low</button><button data-t="high">High</button></dd><dt data-t="sound">Sound</dt><dd id="s4"><button data-t="off">Off</button><button data-t="on">On</button></dd><dt data-t="lang">Language</dt><dd id="s5"><button data-l="0" lang="en">English</button><button data-l="1" lang="id">Indonesia</button></dd></dl>
+<div class="kunci"><p><kbd>W A S D</kbd> <span data-t="kMove">move, strafe</span></p><p><kbd>← →</kbd> <span data-t="kTurn">turn</span></p><p><kbd>↑ ↓</kbd> <span data-t="kAlt">climb, descend</span></p><p><kbd>T G</kbd> <span data-t="kCam">camera, </span><kbd>C</kbd> <span data-t="kLevel">level</span></p><p><kbd>F</kbd> <span data-t="kLight">flashlight</span></p><p><kbd>I</kbd> <span data-t="kIr">infrared</span></p><p><kbd>M</kbd> <span data-t="kMap">map</span></p><p><kbd>P</kbd> <span data-t="kPause">pause</span></p><p><kbd>L</kbd> <span data-t="kFs">full screen</span></p></div>
+<footer><button id="ulang" data-t="van">Back to the van</button><button id="lanjut" data-t="resume" autofocus>Resume</button></footer></dialog>
 <style>
 #pandu{background:#141414;color:var(--ink);border:0;border-radius:8px;width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 20px);padding:20px;overflow-y:auto;touch-action:pan-y;box-shadow:0 20px 60px #000}#pandu::backdrop{background:#000b}#pandu h2{font:700 22px/1.2 var(--os);margin:0 0 8px}#pandu p{margin:0 0 10px;font-size:14px;color:#d6d6d6}#pandu ol{margin:0 0 16px;padding-left:24px;font-size:15px}#pandu li{margin:0 0 8px}#pandu li svg{width:19px;height:19px;vertical-align:-3px;margin:0 2px}#pandu a{color:#fff}
 #pandu footer{display:flex;gap:8px}#pandu footer button{flex:1;min-height:48px;border-radius:4px;background:#2c2c2c;padding:0 8px}#pandu #ptutup{background:#fff;color:#0b0b0b;font-weight:700}
 #gs{position:absolute;inset:0;z-index:5;background:#000c;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;touch-action:pan-y}#gs svg{width:44px;animation:nk 1.3s ease-in-out infinite}@keyframes nk{50%{transform:translateY(-16px)}}#gs button{min-height:46px;padding:0 22px;border-radius:4px;background:#2c2c2c}
 html.geser{height:calc(100lvh + 1200px);overflow-y:auto}.geser body{overflow:visible;overscroll-behavior:auto}.usap body{touch-action:pan-y}
 </style>
-<dialog id="pandu"><h2>Layar penuh di iPhone</h2><p>iPhone tidak mengizinkan situs web menyembunyikan bilah browser. Pasang game ini di Layar Utama, lalu buka dari ikonnya.</p>
-<ol id="plangkah"><li>Ketuk Bagikan <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V2M6.5 5 10 1.8 13.5 5M6 8H4v10h12V8h-2"/></svg> di bilah browser</li><li>Pilih Tambah ke Layar Utama (Add to Home Screen)</li><li>Buka Dead Signal dari ikon yang muncul</li></ol>
-<p id="pluar" hidden>Buka dulu <a href="https://bagasptrn.github.io/dead-signal/">bagasptrn.github.io/dead-signal</a> di Safari atau Chrome, lalu pasang dari sana.</p>
-<footer><button id="pusap">Coba usap saja</button><button id="ptutup" autofocus>Mengerti</button></footer></dialog>
-<div id="gs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg><b>Usap layar ke atas</b><span>Di sebagian browser, bilahnya ikut tersembunyi.</span><button id="gbatal">Lanjut main</button></div>
+<dialog id="pandu"><h2 data-t="ipT">Full screen on iPhone</h2><p data-t="ipP">iPhone does not let websites hide the browser bars. Add this game to your Home Screen, then open it from its icon.</p>
+<ol id="plangkah"><li><span data-t="ip1a">Tap Share </span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12V2M6.5 5 10 1.8 13.5 5M6 8H4v10h12V8h-2"/></svg><span data-t="ip1b"> in the browser bar</span></li><li data-t="ip2">Choose Add to Home Screen</li><li data-t="ip3">Open Dead Signal from the new icon</li></ol>
+<p id="pluar" hidden><span data-t="ipOa">First open </span><a href="https://bagasptrn.github.io/dead-signal/">bagasptrn.github.io/dead-signal</a><span data-t="ipOb"> in Safari or Chrome, then add it from there.</span></p>
+<footer><button id="pusap" data-t="ipSw">Just try swiping</button><button id="ptutup" data-t="ipOk" autofocus>Got it</button></footer></dialog>
+<div id="gs" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7"/></svg><b data-t="swT">Swipe up</b><span data-t="swP">In some browsers this hides the bars.</span><button id="gbatal" data-t="swGo">Keep playing</button></div>
 <script>
 /* ===== engine.js : WebGL2, shader, tekstur prosedural, voxel AO + cahaya bulan ===== */
 'use strict';
@@ -695,13 +696,37 @@ function voxel(){const[X_,Y_,Z_]=VN,oc=new Float32Array(X_*Y_*Z_),q=.25;
  for(let z=lz+1;z<Math.min(Z_,lz+110);z++){const k=1/(z-lz);for(let y=0;y<Y_;y++)for(let x=0;x<X_;x++){const a=Math.max(0,Math.min(X_-1.01,x+(lx-x)*k)),b=Math.max(0,Math.min(Y_-1.01,y+(ly-y)*k)),i=a|0,j=b|0,f=a-i,g=b-j,p=j*X_+i;let t=(pv[p]*(1-f)+pv[p+1]*f)*(1-g)+(pv[p+X_]*(1-f)+pv[p+X_+1]*f)*g;const c=oc[x+X_*(y+Y_*z)];o[(x+X_*(y+Y_*z))*4+2]=t*255;if(c>.05)t*=Math.max(0,1-(c>.24?1:c*1.4));cu[y*X_+x]=t;}[pv,cu]=[cu,pv];}
  for(let i=0;i<oc.length;i++){o[i*4]=Math.min(1,oc[i])*255;o[i*4+3]=255;}W.oc=o;return o;}
 
+/* ===== lang.js : bahasa antarmuka. Tulisan di dalam gedung (atlas papan & poster) sengaja tetap Indonesia ===== */
+const TR=[{ /* 0: English (bawaan) */
+ title:'Dead Signal: Abandoned Cinema FPV',intro:'Sinar Malam Cinema closed decades ago. Slip your drone in through the gate, a window or a broken wall, and explore what is left.',fly:'Fly',
+ kb:'W A S D to move and strafe, arrow keys to turn and climb or descend, T and G to aim the camera. F flashlight, I infrared, M map, P pause. Careful: a hard crash knocks the drone down.',
+ light:'Light',lightA:'Flashlight',irA:'Infrared',fsA:'Full screen',menuA:'Menu',viewA:'Drone camera view',remA:'Remote',camW:'Camera',padL:'Up, down, turn',padR:'Tilt: move, strafe',
+ crash:'DRONE DOWN',rest1:'back online in ',rest2:' s',pause:'Paused',map:'Map',speed:'Speed',slow:'Slow',normal:'Normal',fast:'Fast',mild:'Mild',wide:'Wide',extreme:'Extreme',gfx:'Graphics',auto:'Auto',low:'Low',high:'High',sound:'Sound',off:'Off',on:'On',lang:'Language',
+ kMove:'move, strafe',kTurn:'turn',kAlt:'climb, descend',kCam:'camera, ',kLevel:'level',kLight:'flashlight',kIr:'infrared',kMap:'map',kPause:'pause',kFs:'full screen',van:'Back to the van',resume:'Resume',
+ found:(a,b)=>`discovered ${a} of ${b}`,foundAll:(a,b)=>`${a} of ${b} areas discovered`,down:'Ground floor',up:'Upper floor',glare:'BLINDED',glare2:'the flashlight is flooding the IR camera',fsT:'FULL SCREEN',fsNo:'this browser cannot hide its bars',
+ ipT:'Full screen on iPhone',ipP:'iPhone does not let websites hide the browser bars. Add this game to your Home Screen, then open it from its icon.',ip1a:'Tap Share ',ip1b:' in the browser bar',ip2:'Choose Add to Home Screen',ip3:'Open Dead Signal from the new icon',ipOa:'First open ',ipOb:' in Safari or Chrome, then add it from there.',ipSw:'Just try swiping',ipOk:'Got it',swT:'Swipe up',swP:'In some browsers this hides the bars.',swGo:'Keep playing',
+ b1:'Turning on the camera',b2:'Painting signs and posters',b3:'Raising walls and ceilings',b4:'Working out shadows and moonlight',b5:'Scattering seats and rubble',b6:'Ageing the paint, brick and tin',b7:'Fitting the fisheye lens',b8:'Ready',load:'Loading',noGl:'This browser does not support WebGL2, which the game needs. Try the latest Chrome or Safari.',fail:'Could not load: ',lost:'Graphics were interrupted. Reload the page to continue.',
+ R:{'HALAMAN DEPAN':'FRONT YARD','LOBI':'LOBBY','SELASAR':'FOYER','GUDANG':'STORAGE ROOM','TOILET':'RESTROOM','KANTOR':'OFFICE','TANGGA':'STAIRWELL','LOBI ATAS':'UPPER LOBBY','RUANG PROYEKTOR':'PROJECTION ROOM','PINTU BALKON':'BALCONY ENTRANCE','RUANG ARSIP':'ARCHIVE','BALKON':'BALCONY','BAWAH BALKON':'UNDER THE BALCONY','RUANG TONTON':'AUDITORIUM','PANGGUNG':'STAGE','BELAKANG LAYAR':'BEHIND THE SCREEN','PLAFON':'CEILING VOID','GANG KIRI':'LEFT ALLEY','GANG KANAN':'RIGHT ALLEY','KEBUN BELAKANG':'BACK GARDEN','ATAS ATAP':'ABOVE THE ROOF'}
+},{ /* 1: Indonesia */
+ title:'Dead Signal: FPV Bioskop Tua',intro:'Bioskop Sinar Malam tutup puluhan tahun lalu. Masukkan drone lewat gerbang, jendela, atau tembok jebol, lalu jelajahi isinya.',fly:'Terbang',
+ kb:'W A S D untuk maju dan geser, panah untuk putar dan naik turun, T dan G untuk arah kamera. F senter, I inframerah, M peta, P jeda. Awas, tabrakan keras membuat drone jatuh.',
+ light:'Senter',lightA:'Senter',irA:'Inframerah',fsA:'Layar penuh',menuA:'Menu',viewA:'Tampilan kamera drone',remA:'Remote',camW:'Kamera',padL:'Naik turun, putar',padR:'Miring: maju, geser',
+ crash:'DRONE JATUH',rest1:'menyala lagi dalam ',rest2:' detik',pause:'Jeda',map:'Peta',speed:'Kecepatan',slow:'Pelan',normal:'Normal',fast:'Cepat',mild:'Ringan',wide:'Lebar',extreme:'Ekstrem',gfx:'Grafis',auto:'Auto',low:'Hemat',high:'Tinggi',sound:'Suara',off:'Mati',on:'Nyala',lang:'Bahasa',
+ kMove:'maju, geser',kTurn:'putar',kAlt:'naik, turun',kCam:'kamera, ',kLevel:'lurus',kLight:'senter',kIr:'inframerah',kMap:'peta',kPause:'jeda',kFs:'layar penuh',van:'Kembali ke van',resume:'Lanjut',
+ found:(a,b)=>`ditemukan ${a} dari ${b}`,foundAll:(a,b)=>`${a} dari ${b} area ditemukan`,down:'Lantai bawah',up:'Lantai atas',glare:'SILAU',glare2:'senter membanjiri kamera IR',fsT:'LAYAR PENUH',fsNo:'browser ini tidak bisa menyembunyikan bilahnya',
+ ipT:'Layar penuh di iPhone',ipP:'iPhone tidak mengizinkan situs web menyembunyikan bilah browser. Pasang game ini di Layar Utama, lalu buka dari ikonnya.',ip1a:'Ketuk Bagikan ',ip1b:' di bilah browser',ip2:'Pilih Tambah ke Layar Utama (Add to Home Screen)',ip3:'Buka Dead Signal dari ikon yang muncul',ipOa:'Buka dulu ',ipOb:' di Safari atau Chrome, lalu pasang dari sana.',ipSw:'Coba usap saja',ipOk:'Mengerti',swT:'Usap layar ke atas',swP:'Di sebagian browser, bilahnya ikut tersembunyi.',swGo:'Lanjut main',
+ b1:'Menyalakan kamera',b2:'Melukis papan nama dan poster',b3:'Menyusun tembok dan plafon',b4:'Menghitung bayangan dan cahaya bulan',b5:'Menata kursi dan puing',b6:'Menuakan cat, bata, dan seng',b7:'Memasang lensa fisheye',b8:'Siap',load:'Memuat',noGl:'Browser ini tidak mendukung WebGL2 yang dibutuhkan game. Coba Chrome atau Safari versi terbaru.',fail:'Gagal memuat: ',lost:'Grafis terputus. Muat ulang halaman untuk lanjut.',R:{}}];
+const t=(k,...a)=>{const v=TR[O.lang]&&TR[O.lang][k]!==undefined?TR[O.lang][k]:TR[0][k];return typeof v==='function'?v(...a):v;},namaRuang=n=>(TR[O.lang]||TR[0]).R[n]||n;
+function terap(){document.documentElement.lang=O.lang?'id':'en';document.title=t('title');for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',t(e.dataset.a));
+ for(const b of document.querySelectorAll('[data-l]')){b.setAttribute('aria-pressed',O.lang===+b.dataset.l);b.onclick=()=>{O.lang=+b.dataset.l;try{localStorage.setItem('sm-opt',JSON.stringify(O));}catch(e){}terap();if($('menu').open)mode($('menu').classList.contains('peta'));};}}
+
 /* ===== game.js : fisika tinywhoop, kontrol, OSD, suara, loop ===== */
 const $=i=>document.getElementById(i),clamp=(x,a,b)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
 const COARSE=matchMedia('(pointer:coarse)').matches,CALM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const TILT=.17; /* dudukan kamera mendongak ~10 derajat, umum di tinywhoop */
 const START={p:[-1.35,2.42,-11.2],yaw:PI+.03};
 const S={p:START.p.slice(),v:[0,0,0],yaw:START.yaw,pit:0,rol:0,wp:0,wr:0,yr:0,tilt:TILT,t:0,play:false,gl:0,volt:4.2,amp:0,kick:0,seen:new Set(),room:'',sig:0,rssi:-60,thr:0,wash:0,tk:0,ir:0,fl:1,irV:0,flV:1,sw:0,sil:0,stun:0,aman:0,lift:0,rest:[0,0]};
-const O={spd:1,fish:1,q:0,snd:1};try{Object.assign(O,JSON.parse(localStorage.getItem('sm-opt')||'{}'));}catch(e){}
+const O={spd:1,fish:1,q:0,snd:1,lang:0};try{Object.assign(O,JSON.parse(localStorage.getItem('sm-opt')||'{}'));}catch(e){}
 let gx,g,PR={},TX,VOLT,draws=[],pdraws=[],rt=null,q1,q2,w1,w2,ex=[],exi=0,tanV=[1,1],lensK=.3,lensR=1,px=[0,0],scale=1,fresh=2,PVP=null;
 
 /* ---------- unggah ---------- */
@@ -729,13 +754,13 @@ function pad(id,s){const el=$(id),kn=el.querySelector('i');const mv=e=>{const r=
 /* senter & inframerah */
 const GB={};let tsil=0;
 function tombol(){for(const k of['fl','ir'])$(k).setAttribute('aria-pressed',!!S[k]);}
-function saklar(k){S[k]=S[k]?0:1;tombol();suara.klik(k==='ir');if(k==='ir'){S.sw=1;S.irV=S.ir;ukur(true);}if(S.ir&&S.fl&&performance.now()-tsil>9000){tsil=performance.now();pesan('SILAU','senter membanjiri kamera IR');}}
+function saklar(k){S[k]=S[k]?0:1;tombol();suara.klik(k==='ir');if(k==='ir'){S.sw=1;S.irV=S.ir;ukur(true);}if(S.ir&&S.fl&&performance.now()-tsil>9000){tsil=performance.now();pesan(t('glare'),t('glare2'));}}
 function cahaya(dt){const kf=S.stun>PINGSAN-.28?0:S.fl;S.flV+=(kf-S.flV)*Math.min(1,dt*28);S.sw=Math.max(0,S.sw-dt*2.6);const t=S.ir&&S.fl?1:0;S.sil+=(t-S.sil)*Math.min(1,dt*(t?16:3.2));if(!t&&S.sil<.004)S.sil=0;}
 /* layar penuh: pakai API browser; kalau ditolak (mis. iPhone), tampilan tetap dilebarkan ke seluruh halaman */
 const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function penuh(b){document.body.classList.toggle('full',b);$('fs').setAttribute('aria-pressed',b);}
 async function layar(){const d=document,e=d.documentElement;if(d.body.classList.contains('full')){penuh(false);if(fsEl())try{await(d.exitFullscreen||d.webkitExitFullscreen).call(d);}catch(_){}return;}
- penuh(true);const f=e.requestFullscreen||e.webkitRequestFullscreen;try{if(!f)throw 0;await f.call(e,{navigationUI:'hide'});}catch(_){if(APP)return;if(IPH)panduan();else pesan('LAYAR PENUH','browser ini tidak bisa menyembunyikan bilahnya');}}
+ penuh(true);const f=e.requestFullscreen||e.webkitRequestFullscreen;try{if(!f)throw 0;await f.call(e,{navigationUI:'hide'});}catch(_){if(APP)return;if(IPH)panduan();else pesan(t('fsT'),t('fsNo'));}}
 /* iPhone: tak ada Fullscreen API untuk halaman web. Arahkan ke Layar Utama, atau pancing bilah menciut dengan usapan */
 const IPH=/iPhone|iPod/.test(navigator.userAgent),APP=matchMedia('(display-mode:standalone)').matches||matchMedia('(display-mode:fullscreen)').matches||!!navigator.standalone;let mainLagi=false;
 function panduan(){mainLagi=S.play;S.play=false;const f=top!==self;$('plangkah').hidden=f;$('pluar').hidden=!f;$('pusap').hidden=f;$('pandu').showModal();}
@@ -773,7 +798,7 @@ function sinyal(){const a=[-1.6,1.5,-11.2],b=S.p,n=60,[X_,Y_]=VN;let w=0,pr=0;fo
  let h=9;for(let k=0;k<8;k++){const q=[0,1,2].map(j=>Math.floor((b[j]-(j===1?k*.12:0)-VO[j])*4));if((W.oc[(q[0]+X_*(q[1]+Y_*q[2]))*4]||0)>90){h=k*.12;break;}}S.wash=clamp(1-h/.7,0,1);
  let nm='';for(const r of RUANG)if(b[0]>=r[2]&&b[0]<=r[3]&&b[1]>=r[4]&&b[1]<r[5]&&b[2]>=r[6]&&b[2]<=r[7]){nm=r[0];break;}if(!nm&&b[1]>9.3)nm='ATAS ATAP';if(nm&&nm!==S.room){S.room=nm;if(S.play){const b0=!S.seen.has(nm);if(nm!=='ATAS ATAP')S.seen.add(nm);tulis(nm,b0);}}}
 const NR=new Set(RUANG.map(r=>r[0])).size;let tw;
-const tulis=(n,baru)=>pesan(n,baru?`ditemukan ${S.seen.size} dari ${NR}`:'');
+const tulis=(n,baru)=>pesan(namaRuang(n),baru?t('found',S.seen.size,NR):'');
 function pesan(n,k){const e=$('ruang');e.innerHTML='';const b=document.createElement('b');b.textContent=n;e.append(b);if(k){const s=document.createElement('span');s.textContent=k;e.append(s);}e.classList.add('on');clearTimeout(tw);tw=setTimeout(()=>e.classList.remove('on'),2600);}
 
 /* ---------- suara ---------- */
@@ -837,26 +862,27 @@ function loop(n){if(!run)return;requestAnimationFrame(loop);const dt=clamp((n-la
  sigT-=dt;if(sigT<0){sigT=.2;sinyal();}suara.up();cahaya(dt);osd(dt);gambar(dt,n/1000);
  if(O.q===0){ft.push(dt);if(ft.length>=50){ft.sort((a,b)=>a-b);const m=ft[25];ft=[];let s=scale;if(m>.0255)s=Math.max(.32,scale*.74);else if(m<.0125&&scale<1)s=Math.min(1,scale*1.2);if(Math.abs(s-scale)>.03){scale=s;ukur(true);}}}}
 function mulai(){if(S.play)return;S.play=true;document.body.classList.add('main');if(!S.t){S.p=START.p.slice();S.p[1]+=.35;S.v=[0,0,0];S.yaw=START.yaw;S.tilt=TILT;S.t=.01;}suara.on();suara.mute(false);const c=$('v');c.focus({preventScroll:true});}
-function mode(pt){$('menu').classList.toggle('peta',!!pt);$('jm').textContent=pt?'Peta':'Jeda';denah();}
+function mode(pt){$('menu').classList.toggle('peta',!!pt);$('jm').textContent=t(pt?'map':'pause');denah();}
 function menu(b,pt){const m=$('menu');if(b){S.play=false;m.showModal?m.showModal():m.setAttribute('open','');mode(pt);}else{m.close?m.close():m.removeAttribute('open');mulai();}}
-function denah(){const c=$('denah'),d=Math.min(devicePixelRatio||1,2),w=c.clientWidth||300,h=c.clientHeight||190;const besar=$('menu').classList.contains('peta');c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);x.clearRect(0,0,w,h);const s=Math.min((w-20)/2/38,(h-26)/64);const fl=S.p[1]>3.75&&S.p[2]>0&&S.p[2]<20.8?1:0;['Lantai bawah','Lantai atas'].forEach((t,f)=>{const ox=w*(f?.76:.25)-0,oy=h-6-10*s;x.font='13px "B612 Mono",ui-monospace,monospace';x.fillStyle='#b9b9b9';x.textAlign='center';x.fillText(t,ox,12);for(const r of RUANG){if(r[1]!==f)continue;if(f&&r[0]==='PLAFON')continue;const v=S.seen.has(r[0]);x.fillStyle=v?'#d9d9d9':'#2a2a2a';x.strokeStyle='#6a6a6a';const a=[ox-r[3]*s,oy-r[7]*s,(r[3]-r[2])*s,(r[7]-Math.max(r[6],-10))*s];x.fillRect(...a);x.strokeRect(...a);if(besar&&v&&a[2]>54&&a[3]>13&&!r[0].startsWith('GANG')){x.fillStyle='#111';x.font=Math.min(13,a[2]/r[0].length*1.55)+'px "B612 Mono",ui-monospace,monospace';x.textBaseline='middle';x.fillText(r[0],a[0]+a[2]/2,a[1]+a[3]/2);x.textBaseline='alphabetic';}}if(f===fl){const X_=ox-S.p[0]*s,Y_=oy-Math.max(-10,S.p[2])*s;x.fillStyle='#ff3b30';x.strokeStyle='#111';x.beginPath();x.arc(X_,Y_,4.5,0,7);x.fill();x.stroke();}});
- $('temu').textContent=`${S.seen.size} dari ${NR} area ditemukan`;}
+function denah(){const c=$('denah'),d=Math.min(devicePixelRatio||1,2),w=c.clientWidth||300,h=c.clientHeight||190;const besar=$('menu').classList.contains('peta');c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);x.clearRect(0,0,w,h);const s=Math.min((w-20)/2/38,(h-26)/64);const fl=S.p[1]>3.75&&S.p[2]>0&&S.p[2]<20.8?1:0;[t('down'),t('up')].forEach((judul,f)=>{const ox=w*(f?.76:.25)-0,oy=h-6-10*s;x.font='13px "B612 Mono",ui-monospace,monospace';x.fillStyle='#b9b9b9';x.textAlign='center';x.fillText(judul,ox,12);for(const r of RUANG){if(r[1]!==f)continue;if(f&&r[0]==='PLAFON')continue;const v=S.seen.has(r[0]);x.fillStyle=v?'#d9d9d9':'#2a2a2a';x.strokeStyle='#6a6a6a';const a=[ox-r[3]*s,oy-r[7]*s,(r[3]-r[2])*s,(r[7]-Math.max(r[6],-10))*s];x.fillRect(...a);x.strokeRect(...a);if(besar&&v&&a[2]>54&&a[3]>13&&!r[0].startsWith('GANG')){x.fillStyle='#111';x.textBaseline='middle';const nm=namaRuang(r[0]),uk=L_=>Math.min(13,a[2]/Math.max(...L_.map(q=>q.length))*1.55);let br=[nm];if(uk(br)<10.5&&nm.includes(' ')){const w=nm.split(' '),k=Math.ceil(w.length/2);br=[w.slice(0,k).join(' '),w.slice(k).join(' ')];}const f_=uk(br);if(f_>=9&&a[3]>br.length*f_*1.1){x.font=f_+'px "B612 Mono",ui-monospace,monospace';br.forEach((q,i)=>x.fillText(q,a[0]+a[2]/2,a[1]+a[3]/2+(i-(br.length-1)/2)*f_*1.15));}x.textBaseline='alphabetic';}}if(f===fl){const X_=ox-S.p[0]*s,Y_=oy-Math.max(-10,S.p[2])*s;x.fillStyle='#ff3b30';x.strokeStyle='#111';x.beginPath();x.arc(X_,Y_,4.5,0,7);x.fill();x.stroke();}});
+ $('temu').textContent=t('foundAll',S.seen.size,NR);}
 function pilih(id,key,cb){const el=$(id);const up=()=>[...el.children].forEach((b,i)=>b.setAttribute('aria-pressed',O[key]===i));[...el.children].forEach((b,i)=>b.onclick=()=>{O[key]=i;up();try{localStorage.setItem('sm-opt',JSON.stringify(O));}catch(e){}cb&&cb();});up();}
 
 const jeda=()=>new Promise(r=>{let d=0;const f=()=>{if(!d){d=1;r();}};requestAnimationFrame(()=>setTimeout(f,0));setTimeout(f,60);});
-async function boot(sv){const bar=(p,t)=>{$('bar').style.width=p+'%';$('st').textContent=t;return jeda();};
- try{await bar(4,'Menyalakan kamera');gx=new GLX($('v'));g=gx.gl;
-  await bar(8,'Melukis papan nama dan poster');try{await Promise.race([document.fonts.load('40px Limelight'),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
+terap();
+async function boot(sv){const bar=(p,k)=>{$('bar').style.width=p+'%';$('st').textContent=t(k);return jeda();};
+ try{await bar(4,'b1');gx=new GLX($('v'));g=gx.gl;
+  await bar(8,'b2');try{await Promise.race([document.fonts.load('40px Limelight'),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
   const sz=COARSE&&(navigator.deviceMemory||4)<4?512:1024,sg=atlas(sz,'Limelight,"Rockwell Condensed",Impact,sans-serif');
-  await bar(12,'Menyusun tembok dan plafon');defProps();bangun();rapikan();
-  await bar(34,'Menghitung bayangan dan cahaya bulan');const vd=voxel();VOLT=gx.volume(VN,vd);
-  await bar(56,'Mengunggah puing dan kursi');hashCols();upload();
-  await bar(70,'Menua-kan cat, bata, dan seng');TX=await gx.makeTextures(sz,sg);
-  await bar(84,'Memasang lensa fisheye');PR.w=gx.prog(VS_W,FS_W);PR.wi=gx.prog(VS_W.replace('es\n','es\n#define INST\n'),FS_W);PR.d=gx.prog(VS_DUST,FS_DUST);PR.v=gx.prog(VS_FULL,FS_VOL);PR.b=gx.prog(VS_FULL,FS_BLUR);PR.e=gx.prog(VS_FULL,FS_EXP);PR.f=gx.prog(VS_FULL,FS_FIN);
-  await bar(100,'Siap');}catch(e){console.error(e);$('st').textContent=String(e.message).match(/webgl2|halffloat/)?'Browser ini tidak mendukung WebGL2 yang dibutuhkan game. Coba Chrome atau Safari versi terbaru.':'Gagal memuat: '+String(e.message).slice(0,160);$('bar').parentNode.hidden=true;return;}
+  await bar(12,'b3');defProps();bangun();rapikan();
+  await bar(34,'b4');const vd=voxel();VOLT=gx.volume(VN,vd);
+  await bar(56,'b5');hashCols();upload();
+  await bar(70,'b6');TX=await gx.makeTextures(sz,sg);
+  await bar(84,'b7');PR.w=gx.prog(VS_W,FS_W);PR.wi=gx.prog(VS_W.replace('es\n','es\n#define INST\n'),FS_W);PR.d=gx.prog(VS_DUST,FS_DUST);PR.v=gx.prog(VS_FULL,FS_VOL);PR.b=gx.prog(VS_FULL,FS_BLUR);PR.e=gx.prog(VS_FULL,FS_EXP);PR.f=gx.prog(VS_FULL,FS_FIN);
+  await bar(100,'b8');}catch(e){console.error(e);$('st').textContent=String(e.message).match(/webgl2|halffloat/)?t('noGl'):t('fail')+String(e.message).slice(0,160);$('bar').parentNode.hidden=true;return;}
  if(sv&&sv.p){S.p=sv.p;S.yaw=sv.yaw;S.tilt=sv.tilt;S.t=sv.t;S.seen=new Set(sv.seen);if(sv.ir!==undefined){S.ir=sv.ir;S.fl=sv.fl;}}
  for(const k of['fl','ir']){const b=$(k);b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();saklar(k);});b.addEventListener('keydown',e=>{if(e.code==='Enter'||e.code==='Space'){e.preventDefault();e.stopPropagation();if(!e.repeat)saklar(k);}});}tombol();
- g.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;$('muat').hidden=false;$('bar').parentNode.hidden=true;$('st').textContent='Grafis terputus. Muat ulang halaman untuk lanjut.';});
+ g.canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false;$('muat').hidden=false;$('bar').parentNode.hidden=true;$('st').textContent=t('lost');});
  pad('pL',st.L);pad('pR',st.R);
  {const w=$('wh');let id=null,y0,t0;w.addEventListener('pointerdown',e=>{id=e.pointerId;y0=e.clientY;t0=S.tilt;w.setPointerCapture(id);e.preventDefault();});w.addEventListener('pointermove',e=>{if(e.pointerId===id&&!S.stun)S.tilt=clamp(t0+(y0-e.clientY)/70,-.9,1);});const u=()=>id=null;w.addEventListener('pointerup',u);w.addEventListener('pointercancel',u);w.addEventListener('dblclick',()=>S.tilt=TILT);}
  {const c=$('v');let id=null,x0,y0;c.addEventListener('pointerdown',e=>{if(!S.play){if(!$('menu').open)mulai();return;}id=e.pointerId;x0=e.clientX;y0=e.clientY;c.setPointerCapture(id);});c.addEventListener('pointermove',e=>{if(e.pointerId!==id||S.stun>0)return;mYaw+=(e.clientX-x0)*.0042;S.tilt=clamp(S.tilt-(e.clientY-y0)*.0035,-.9,1);x0=e.clientX;y0=e.clientY;});c.addEventListener('wheel',e=>{if(S.play&&!S.stun)S.tilt=clamp(S.tilt-Math.sign(e.deltaY)*.07,-.9,1);},{passive:true});const u=()=>id=null;c.addEventListener('pointerup',u);c.addEventListener('pointercancel',u);}

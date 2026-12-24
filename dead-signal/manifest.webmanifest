@@ -1,8 +1,8 @@
 {
-  "name": "Dead Signal: FPV Bioskop Tua",
+  "name": "Dead Signal: Abandoned Cinema FPV",
   "short_name": "Dead Signal",
-  "description": "Terbangkan drone FPV di bioskop tua terbengkalai. Gelap gulita, hanya ada senter dan kamera inframerah.",
-  "lang": "id",
+  "description": "Fly an FPV drone through an abandoned cinema. Pitch dark, with only a flashlight and an infrared camera.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
