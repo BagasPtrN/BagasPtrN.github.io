@@ -1,7 +1,7 @@
 {
   "name": "Dead Signal: Abandoned Cinema FPV",
   "short_name": "Dead Signal",
-  "description": "Fly an FPV drone through an abandoned cinema. Pitch dark, with only a flashlight and an infrared camera.",
+  "description": "Fly an FPV drone through three abandoned buildings: a cinema, a village co-op and a free-meal kitchen. Pitch dark, with only a flashlight and an infrared camera.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
